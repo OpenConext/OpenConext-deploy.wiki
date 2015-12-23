@@ -20,7 +20,7 @@ git clone https://github.com/OpenConext/OpenConext-deploy.git
 > when the Pull Request for issue 30 is not yet performed use:
 
 ```bash
-git clone https://remold@github.com/remold/OpenConext-deploy.git
+git clone https://github.com/remold/OpenConext-deploy.git
 git checkout -b origin/30-use-secrets-file-for-provisioning-data
 ```
 
