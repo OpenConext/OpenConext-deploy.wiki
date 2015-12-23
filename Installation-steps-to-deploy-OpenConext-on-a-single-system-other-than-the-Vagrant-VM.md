@@ -21,7 +21,7 @@ git clone https://github.com/OpenConext/OpenConext-deploy.git
 
 ```bash
 git clone https://github.com/remold/OpenConext-deploy.git
-git checkout -b origin/30-use-secrets-file-for-provisioning-data
+git checkout 30-use-secrets-file-for-provisioning-data
 ```
 
 ## Adapt Ansible hosts hosts-file + setup connectivity to Ansible node
