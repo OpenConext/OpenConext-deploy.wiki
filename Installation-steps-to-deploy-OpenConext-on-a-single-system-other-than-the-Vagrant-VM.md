@@ -78,6 +78,12 @@ Add in `group_vars/<target>.yml` below `  crt_name: star.{{ base_domain }}.pem`:
   ca_name: star.{{ base_domain }}_ca.pem
   bundle_name: star.{{ base_domain }}_ca_bundle.pem
 ```
+
+Add in `group_vars/<target>.yml` below `  springapp_scopes: groups`:
+```
+  springapp_oidc_scopes: openid groups profile email organization userids entitlement
+```
+
 Copy inventory:
 
 ```bash
