@@ -67,6 +67,14 @@ Change in `group_vars/<target>.yml`:
 * IP-addresses
 * Email-addres
 
+Add in `group_vars/<target>.yml` below `  - "{{ tls_https.key_name }}"`:
+```
+  ca_certificates:
+    - "{{ tls_https.ca_name }}"
+```
+
+Copy inventory:
+
 ```bash
 cp inventory/diy inventory/<target>
 ```
