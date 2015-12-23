@@ -73,6 +73,11 @@ Add in `group_vars/<target>.yml` below `  - "{{ tls_https.key_name }}"`:
     - "{{ tls_https.ca_name }}"
 ```
 
+Add in `group_vars/<target>.yml` below `  crt_name: star.{{ base_domain }}.pem`:
+```
+  ca_name: star.{{ base_domain }}_ca.pem
+  bundle_name: star.{{ base_domain }}_ca_bundle.pem
+```
 Copy inventory:
 
 ```bash
