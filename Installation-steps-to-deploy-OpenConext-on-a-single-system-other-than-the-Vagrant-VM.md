@@ -71,7 +71,7 @@ Change in `group_vars/<target>.yml`:
 cp inventory/diy inventory/<target>
 ```
 Change in `inventory/<target>`:
-* `diy` to `<target>`
+* change all references from`diy` or `diy01` to `<target>`
 
 
 ## Deploy to target
@@ -102,7 +102,7 @@ ansible-playbook -v -i "inventory/<target>" -u "<username-on-target>" -K provisi
 ```
 
 ## finalize
-edit `/etc/hosts` on target (replace <ip-address>, <target> and <domain>:
+edit `/etc/hosts` on target (replace `<ip-address>`, `<target>` and `<domain>`):
 
 ```
 <ip-address> <target>.<domain> serviceregistry.<target>.<domain> api.<target>.<domain>
