@@ -16,14 +16,6 @@ A standard ansible installation must be performed.
 ```bash
 git clone https://github.com/OpenConext/OpenConext-deploy.git
 ```
-
-> when the Pull Request for issue 30 is not yet performed use:
-
-```bash
-git clone https://github.com/remold/OpenConext-deploy.git
-git checkout 30-use-secrets-file-for-provisioning-data
-```
-
 ## Adapt Ansible hosts hosts-file + setup connectivity to Ansible node
 Edit /etc/hosts and add the new Ansible node: <IP-address> <target-name>
 
