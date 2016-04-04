@@ -67,6 +67,7 @@ ansible-playbook -v -i "inventory/<target>" -u "<username-on-target>" -K provisi
 
 ## finalize
 If you use a public domain, you can add the following entries to the DNS:
+```
 static.<target>.<domain>
 serviceregistry.<target>.<domain>
 engine.<target>.<domain>
@@ -87,6 +88,7 @@ engine-api.<domain>
 aa.<target>.<domain>
 multidata.<target>.<domain>
 oidc.<target>.<domain>
+```
 
 If you want to use your hosts file edit `/etc/hosts` on target and the machine from which the target is accessed:
 ```
