@@ -1,3 +1,6 @@
+# Introduction
+This document describes how to deploy the OpenConect platform to a host of your own choice. The deployment is done using Ansible. The host should be provisioned with either Redhat Enterprise 6 or CentOS 6. 
+
 # Installation steps
 
 * Install Ansible
@@ -18,7 +21,7 @@ git clone https://github.com/OpenConext/OpenConext-deploy.git
 ```
 ## Setup connectivity to the destination host
 
-Make sure you can connect via ssh from the Ansible host to the Ansible target. Preferably using ssh-keys.
+Make sure you can connect via ssh from the Ansible host to the Ansible target. Preferably using ssh-keys. 
 
 ## Create new certificates and passwords
 Two scripts are available to create new passwords and new certificates for the deployment. These scripts need to be used only once (all passwords and certificates will be overwritten when the scripts run again)
