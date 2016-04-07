@@ -1,6 +1,14 @@
 # Introduction
 This document describes how to deploy the OpenConect platform to a host of your own choice. The deployment is done using Ansible. The host should be provisioned with either Redhat Enterprise 6 or CentOS 6. 
 
+Please make sure you have these characteristics of your setup available before you start:
+
+<target_ip> = The ip address or hostname of your target machine, e.g. 192.168.66.100
+<environment> =  The environment you are deploying for, e.g. ocdemo, test, qa
+<domain> = The domain domain part of your deployment, for example "openconext.org"
+
+Note that your platform will be deployed with hosts named: *.<environment>.<domain>, so for example *.ocdemo.openconext.org
+
 # Installation steps
 
 * Install Ansible
@@ -47,7 +55,7 @@ cp host_vars/template.yml host_vars/<target_ip>.yml (where <target_ip> is the ip
 ```
 
 ```bash
-cp group_vars/template.yml group_vars/<target>.yml 
+cp group_vars/template.yml group_vars/<environment>.yml 
 ```
 
 Change in `group_vars/<target>.yml`:
@@ -57,15 +65,16 @@ Change in `group_vars/<target>.yml`:
 Copy inventory:
 
 ```bash
-cp inventory/template inventory/<target>
+cp inventory/template inventory/<environment>
 ```
-Change in `inventory/<target>`:
+Change in `inventory/<environment>`:
 * change all references from `192.168.66.100` to `<target_ip>`
+* change all references from `template` to `<environment>`
 
 ## Deploy to target
 
 ```
-ansible-playbook -v -i "inventory/<target>" -u "<username-on-target>" -K provision-<target>.yml  --extra-vars="secrets_file=secrets/secret-vars.yml"   
+ansible-playbook -v -i "inventory/<environment>" -u "<username-on-target>" -K provision-<environment>.yml  --extra-vars="secrets_file=secrets/secret-vars.yml"   
 ```
 
 ## finalize
