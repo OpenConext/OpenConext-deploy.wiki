@@ -103,6 +103,7 @@ oidc.<target>.<domain>
 
 If you want to use your hosts file edit `/etc/hosts` on target and the machine from which the target is accessed:
 ```
+<ip-address> <target>.<domain>
 <ip-address> serviceregistry.<target>.<domain> api.<target>.<domain>
 <ip-address> static.<target>.<domain> db.<target>.<domain> ldap.<target>.<domain>
 <ip-address> engine.<target>.<domain>  profile.<target>.<domain> apis.<target>.<domain>
