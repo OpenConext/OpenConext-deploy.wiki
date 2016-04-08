@@ -85,6 +85,7 @@ engine.<target>.<domain>
 profile.<target>.<domain>
 mujina-sp.<target>.<domain>
 mujina-idp.<target>.<domain>
+teams.<target>.<domain>
 grouper.<target>.<domain>
 authz.<target>.<domain>
 authz-admin.<target>.<domain>
