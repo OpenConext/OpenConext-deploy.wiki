@@ -3,9 +3,9 @@ This document describes how to deploy the OpenConect platform to a host of your 
 
 Please make sure you have these characteristics of your setup available before you start:
 
-<target_ip> = The ip address or hostname of your target machine, e.g. 192.168.66.100
-<environment> =  The environment you are deploying for, e.g. ocdemo, test, qa
-<domain> = The domain domain part of your deployment, for example "openconext.org"
+* <target_ip> = The ip address or hostname of your target machine, e.g. 192.168.66.100
+* <environment> =  The environment you are deploying for, e.g. ocdemo, test, qa
+* <domain> = The domain domain part of your deployment, for example "openconext.org"
 
 Note that your platform will be deployed with hosts named: *.<environment>.<domain>, so for example *.ocdemo.openconext.org
 
