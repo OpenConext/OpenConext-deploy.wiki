@@ -68,7 +68,7 @@ cp inventory/template inventory/<environment>
 ```
 Change in `inventory/<environment>`:
 * change all references from `192.168.66.100` to `<target_ip>`
-* change all references from `template` to `<environment>`
+* change all references from `template` to `<environment>` (including template:children !)
 
 ## Deploy to target
 
