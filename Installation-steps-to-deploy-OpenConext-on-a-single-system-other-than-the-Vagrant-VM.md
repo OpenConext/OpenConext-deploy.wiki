@@ -4,7 +4,9 @@ This document describes how to deploy the OpenConect platform to a host of your 
 Please make sure you have these characteristics of your setup available before you start:
 `
 <target_ip> = The ip address or hostname of your target machine, e.g. 192.168.66.100
+
 <environment> =  The environment you are deploying for, e.g. ocdemo, test, qa
+
 <domain> = The domain domain part of your deployment, for example "openconext.org"
 Note that your platform will be deployed with hosts named: *.<environment>.<domain>, so for example *.ocdemo.openconext.org
 `
@@ -75,6 +77,10 @@ Change in `inventory/<environment>`:
 ```
 ansible-playbook -v -i "inventory/<environment>" -u "<username-on-target>" -K provision-<environment>.yml  --extra-vars="secrets_file=secrets/secret-vars.yml"   
 ```
+
+## Issue with AuthZ-server and AuthZ-admin
+Depending on the speed of your VM (or so it seems, we have not been able to nail the issue) an error may occur when the ansible scripts check for the presence of the authz-server and authz-admin service. This check fails, even though the services are running correctly at the target host. A workaround is to restart the deploy (which will skip most of the work done already). 
+Also see: https://github.com/OpenConext/OpenConext-deploy/issues/70
 
 ## finalize
 If you use a public domain, you can add the following entries to the DNS:
