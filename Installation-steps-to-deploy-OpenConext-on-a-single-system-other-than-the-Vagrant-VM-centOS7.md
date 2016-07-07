@@ -13,7 +13,6 @@ Please make sure you have these characteristics of your setup available before y
 * Install Ansible
 * Clone Openconext-deploy repository
 * Checkout the Centos7 branch:
-    git checkout engineblock5-centos7
 * Adapt Ansible hosts hosts-file + setup connectivity to Ansible-target.
 * Create new certificates and passwords
 * Prepare run-books etc
