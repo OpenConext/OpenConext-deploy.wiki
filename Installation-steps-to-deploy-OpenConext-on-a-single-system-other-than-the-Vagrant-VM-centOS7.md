@@ -26,7 +26,7 @@ A standard ansible installation must be performed.
 
 ```bash
 git clone https://github.com/OpenConext/OpenConext-deploy.git
-```
+```o
 checkout the centos7 branch:
 ```bash
 git checkout engineblock5-centos7
@@ -43,7 +43,7 @@ Replace <domain> with the domain of the target.
 
 ```bash
 ./prep-env <environment> <domain>
-cd ..
+
 ```
 
 ## Prepare run-books etc
