@@ -98,6 +98,7 @@ engine-api.<domain>
 aa.<target>.<domain>
 multidata.<target>.<domain>
 oidc.<target>.<domain>
+welcome.<target>.<domain>
 ```
 
 If you want to use your hosts file edit `/etc/hosts` on target and the machine from which the target is accessed:
@@ -120,4 +121,4 @@ After 1st run change `provision-template.yml` on the ansible host:
 Please check your firewall settings (iptabels -L) as these were not modified by the install. Access to port 443 is required to use the platform. If your setup did (yet) not allow access to port 443, you may need to restart the Shibboleth service to allow it to fetch metadata from the https://engine.<target>.<domain>
 
 Reboot the target system to make sure all changes has been activated. 
-You should now be able to connect to https://<target>.<domain> to get the OpenConext VM portal page which provides access to all components.
+You should now be able to connect to https://welcome.<domain> to get the OpenConext VM portal page which provides access to all components.
