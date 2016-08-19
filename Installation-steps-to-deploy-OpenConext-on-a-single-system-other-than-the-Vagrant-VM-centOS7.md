@@ -26,7 +26,7 @@ A standard ansible installation must be performed.
 
 ```bash
 git clone https://github.com/OpenConext/OpenConext-deploy.git
-```o
+```
 checkout the centos7 branch:
 ```bash
 git checkout engineblock5-centos7
@@ -56,12 +56,12 @@ cp provision-template.yml  provision-<environment>.yml
 cp environments/<environment>/host_vars/template.yml environments/<environment>/host_vars/<target_ip>.yml (where <target_ip> is the ip address or hostname of your target machine)
 ```
 
-Change in `group_vars/<target>.yml`:
+Change in `environments/<environment>/group_vars/<target>.yml`:
 * IP-addresses (search and replace 192.168.66.100)
 * Email-address (search and replace root@localhost)
 
 
-Change in `environments/<environment>/incentory`:
+Change in `environments/<environment>/inventory`:
 * change all references from %target_host% to `<target_ip>`
 
 ## Deploy to target
@@ -74,7 +74,7 @@ ansible-playbook -v -i "environments/<environment>/inventory" -u "<username-on-t
 Depending on the speed of your VM (or so it seems, we have not been able to nail the issue) an error may occur when the ansible scripts check for the presence of the authz-server and authz-admin service. This check fails, even though the services are running correctly at the target host. A workaround is to restart the deploy (which will skip most of the work done already). 
 Also see: https://github.com/OpenConext/OpenConext-deploy/issues/70
 
-## finalize
+## Finalize
 If you use a public domain, you can add the following entries to the DNS:
 ```
 static.<target>.<domain>
