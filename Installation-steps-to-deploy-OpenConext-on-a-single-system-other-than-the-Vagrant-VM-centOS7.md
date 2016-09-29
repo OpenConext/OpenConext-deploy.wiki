@@ -70,9 +70,16 @@ Change in `environments/<environment>/inventory`:
 ansible-playbook -v -i "environments/<environment>/inventory" -u "<username-on-target>" -K provision-<environment>.yml  --extra-vars="secrets_file=environments/<environment>/secrets/<environment>.yml"   
 ```
 
-## Issue with AuthZ-server and AuthZ-admin
-Depending on the speed of your VM (or so it seems, we have not been able to nail the issue) an error may occur when the ansible scripts check for the presence of the authz-server and authz-admin service. This check fails, even though the services are running correctly at the target host. A workaround is to restart the deploy (which will skip most of the work done already). 
-Also see: https://github.com/OpenConext/OpenConext-deploy/issues/70
+## Allow access to authz-admin interface
+If you plan to use the OAuth component, you need administrative access to the authz-admin interface (accessible at https://authz-admin.<domain>. You need to manually create a team in order to be able to access it with the name authz_admins. To do this, please follow these steps:
+* Login to the teams web interface. Go to https://teams.<domain>, and click "login". Enter admin/admin in Mujina and continue
+* Click on "add team". 
+* Use "authz_admins" as team name, and tick the two checkboxes. 
+* Click on create, and you should now be member of the team "authz_admins"
+* You can now access the authz_admin administrative interface. 
+
+This will be automated in the future. 
+
 
 ## Finalize
 If you use a public domain, you can add the following entries to the DNS:
