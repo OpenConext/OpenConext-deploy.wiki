@@ -12,7 +12,6 @@ Please make sure you have these characteristics of your setup available before y
 
 * Install Ansible
 * Clone Openconext-deploy repository
-* Checkout the Centos7 branch:
 * Adapt Ansible hosts hosts-file + setup connectivity to Ansible-target.
 * Create new certificates and passwords
 * Prepare run-books etc
@@ -26,10 +25,6 @@ A standard ansible installation must be performed.
 
 ```bash
 git clone https://github.com/OpenConext/OpenConext-deploy.git
-```
-checkout the centos7 branch:
-```bash
-git checkout engineblock5-centos7
 ```
 ## Setup connectivity to the destination host
 
