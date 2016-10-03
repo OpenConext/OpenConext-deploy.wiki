@@ -1,3 +1,6 @@
+## WARNING
+**This document is here for historic purposes only. You should use the CentOS7 manual **
+
 # Introduction
 This document describes how to deploy the OpenConext platform to a host of your own choice. The deployment is done using Ansible. The host should be provisioned with either Redhat Enterprise 6 or CentOS 6. 
 
