@@ -79,40 +79,39 @@ This will be automated in the future.
 ## Finalize
 If you use a public domain, you can add the following entries to the DNS:
 ```
-static.<target>.<domain>
-serviceregistry.<target>.<domain>
-engine.<target>.<domain>
-profile.<target>.<domain>
-mujina-sp.<target>.<domain>
-mujina-idp.<target>.<domain>
-teams.<target>.<domain>
-grouper.<target>.<domain>
-authz.<target>.<domain>
-authz-admin.<target>.<domain>
-voot.<target>.<domain>
-authz-playground.<target>.<domain>
-lb.<target>.<domain>
-apps.<target>.<domain>
-ldap.<target>.<domain>
-db.<target>.<domain>
-pdp.<target>.<domain>
-engine-api.<domain>
 aa.<target>.<domain>
+apps.<target>.<domain>
+authz-admin.<target>.<domain>
+authz-playground.<target>.<domain>
+authz.<target>.<domain>
+db.<target>.<domain>
+engine-api.<domain>
+engine.<target>.<domain>
+grouper.<target>.<domain>
+lb.<target>.<domain>
+ldap.<target>.<domain>
+mujina-idp.<target>.<domain>
+mujina-sp.<target>.<domain>
 multidata.<target>.<domain>
 oidc.<target>.<domain>
-welcome.<target>.<domain>
-```
+pdp.<target>.<domain>
+profile.<target>.<domain>
+serviceregistry.<target>.<domain>
+static.<target>.<domain>
+teams.<target>.<domain>
+voot.<target>.<domain>
+welcome.<target>.<domain>```
 
 If you want to use your hosts file edit `/etc/hosts` on target and the machine from which the target is accessed:
 ```
-<ip-address> <target>.<domain>
-<ip-address> serviceregistry.<target>.<domain> api.<target>.<domain>
-<ip-address> static.<target>.<domain> db.<target>.<domain> ldap.<target>.<domain>
-<ip-address> engine.<target>.<domain>  profile.<target>.<domain> apis.<target>.<domain>
-<ip-address> mujina-sp.<target>.<domain> mujina-idp.<target>.<domain> teams.<target>.<domain>
-<ip-address> manage.<target>.<domain> grouper.<target>.<domain> authz.<target>.<domain>
-<ip-address> voot.<target>.<domain> authz-admin.<target>.<domain> authz-playground.<target>.<domain>
-<ip-address> pdp.<target>.<domain> engine-api.<target>.<domain> oidc.<target>.<domain>
+<ip-address> welcome.<target>.<domain>
+<ip-address> aa.<target>.<domain> apps.<target>.<domain> authz-admin.<target>.<domain>
+<ip-address> authz-playground.<target>.<domain> authz.<target>.<domain> db.<target>.<domain>
+<ip-address> engine-api.<domain> engine.<target>.<domain> grouper.<target>.<domain> 
+<ip-address> lb.<target>.<domain> ldap.<target>.<domain> mujina-idp.<target>.<domain>
+<ip-address> mujina-sp.<target>.<domain> multidata.<target>.<domain> oidc.<target>.<domain>
+<ip-address> pdp.<target>.<domain> profile.<target>.<domain> serviceregistry.<target>.<domain>
+<ip-address> static.<target>.<domain> teams.<target>.<domain> voot.<target>.<domain>
 ```
 
 After 1st run change `provision-template.yml` on the ansible host:
