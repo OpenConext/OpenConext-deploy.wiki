@@ -100,7 +100,8 @@ serviceregistry.<target>.<domain>
 static.<target>.<domain>
 teams.<target>.<domain>
 voot.<target>.<domain>
-welcome.<target>.<domain>```
+welcome.<target>.<domain>
+```
 
 If you want to use your hosts file edit `/etc/hosts` on target and the machine from which the target is accessed:
 ```
