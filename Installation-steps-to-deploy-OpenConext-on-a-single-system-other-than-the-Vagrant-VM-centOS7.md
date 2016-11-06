@@ -51,7 +51,7 @@ cp provision-template.yml  provision-<environment>.yml
 cp environments/<environment>/host_vars/template.yml environments/<environment>/host_vars/<target_ip>.yml (where <target_ip> is the ip address or hostname of your target machine)
 ```
 
-Change in `environments/<environment>/group_vars/<target>.yml`:
+Change in `environments/<environment>/group_vars/<environment>.yml`:
 * IP-addresses (search and replace 192.168.66.100)
 * Email-address (search and replace root@localhost)
 
