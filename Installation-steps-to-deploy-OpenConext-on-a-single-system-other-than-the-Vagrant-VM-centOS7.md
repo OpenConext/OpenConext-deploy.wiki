@@ -114,6 +114,7 @@ If you want to use your hosts file edit `/etc/hosts` on target and the machine f
 <ip-address> pdp.<domain> profile.<domain> serviceregistry.<domain>
 <ip-address> static.<domain> teams.<domain> voot.<domain>
 ```
+If you are configuring these hosts in DNS, please do not configure IPv6 adresses as the stand alone VM has no v6 configuration. 
 
 After 1st run change `provision-template.yml` on the ansible host:
 * Comment (r41) role: `vm_only_provision_eb_sr`
