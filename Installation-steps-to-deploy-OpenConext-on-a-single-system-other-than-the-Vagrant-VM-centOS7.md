@@ -130,8 +130,8 @@ You should now be able to connect to https://welcome.<domain> to get the OpenCon
 
 Adding a new certificate to the OC box is not too difficult. Even though OC deploys several services, https is terminated at the HAproxy loadbalancers. We only need to update the certificates there.
 
-* Get yourself a new certificate with either *.yourdomain.org or with all the names in use for the OC servcies as subject altnames. Having seperate vertificates on a per service basis is not recommended for a VM setup
-* Make sure you have 1 file containing both the certificate as wel as the (intermediate) CA certificate(s), in that order.
-* Copy the file with certificate and CA to the files directory in your environment (environments/<environment>/files/certs). Make sure the cert is named <environment>.pem
-* Copy the key of your certificate to the secrest file in your environment (environments/<environment>/secrets/<environment>.yml), by replacing the value of the https_star_private_key key. Take care to maintain the indentation of 2 spaces or your yml file will no longer be correctly formatted! 
+* Get yourself a new certificate with either *.yourdomain.org or with all the names in use for the OC services as subject altnames. Having seperate certificates on a per service basis is not recommended for a VM setup
+* Make sure you have 1 file containing both the certificate as well as the (intermediate) CA certificate(s), in that order.
+* Copy the file with certificate and CA to the files directory in your environment (environments/<environment>/files/certs). Make sure the cert is named star.<environment>.pem
+* Copy the key of your certificate to the secret file in your environment (environments/<environment>/secrets/<environment>.yml), by replacing the value of the https_star_private_key key. Take care to maintain the indentation of 2 spaces or your yml file will no longer be correctly formatted! 
 * Rerun the Ansible deployment scripts for the loadbalancer only, by adding "--tags lb" to the ansible-playbook script
