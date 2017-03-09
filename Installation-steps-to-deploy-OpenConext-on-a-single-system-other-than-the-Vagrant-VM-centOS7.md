@@ -1,5 +1,5 @@
 # Introduction
-This document describes how to deploy the OpenConext platform to a host of your own choice. The deployment is done using Ansible. The host should be provisioned with either Redhat Enterprise 7 or CentOS 7 and needs at least 4 GB of RAM.
+This document describes how to deploy the OpenConext platform to a host of your own choice. The deployment is done using Ansible. The host should be provisioned with either Redhat Enterprise 7 or CentOS 7 and needs at least 6 GB of RAM.
 
 Please make sure you have these characteristics of your setup available before you start:
 
@@ -10,6 +10,7 @@ Please make sure you have these characteristics of your setup available before y
 
 # Installation steps
 
+* Prepare your machine 
 * Install Ansible
 * Clone Openconext-deploy repository
 * Adapt Ansible hosts hosts-file + setup connectivity to Ansible-target.
@@ -17,6 +18,10 @@ Please make sure you have these characteristics of your setup available before y
 * Prepare run-books etc
 * Deploy to target
 * Finalize
+
+## Prepare your machine
+
+Make sure you have a fresh install of CentOS7, fully updated. Make sure that the firewall is allowing traffic on port 22 (SSH) and 443 (HTTPS).
 
 ## Install Ansible
 A standard ansible installation must be performed.
