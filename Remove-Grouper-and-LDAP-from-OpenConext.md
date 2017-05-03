@@ -96,6 +96,24 @@ Rerun the migration:
 curl 'https://your_teams_url/migrate?key={teams_migration_secret_key}
 ```
 5) Install voot 3.0.0
+
+First change your group_vars voot.externalGroupProviders. Remove the grouper entry, and add teams, like this:
+```
+externalGroupProviders:
+    - {
+        type: "teams",
+        url: "https://teams.{{ base_domain }}/api/voot",
+        credentials: {
+         username: "{{ teams.voot_api_user }}",
+         secret: "{{ external_group_provider_secrets.teams }}"
+        },
+        schacHomeOrganization: "{{ base_domain}}",
+        name: "SURFteams",
+        timeoutMillis: 15000
+}
+```
+
+
 ```
 ansible-playbook -i /path/to/inventory your_playbook.yml --tags voot -u your_username -K -e secrets_file=/path/to/secrets.yml
 ```
