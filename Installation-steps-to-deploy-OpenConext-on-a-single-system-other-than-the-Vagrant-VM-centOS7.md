@@ -53,7 +53,7 @@ cp provision-template.yml  provision-<environment>.yml
 ```
 
 ```bash
-cp environments/<environment>/host_vars/template.yml environments/<environment>/host_vars/<target_ip>.yml (where <target_ip> is the ip address or hostname of your target machine)
+cp environments/<environment>/host_vars/template.yml environments/<environment>/host_vars/<target_ip>.yml (where <target_ip> is the ip address or hostname of your target machine, whatever is set in your inventory file)
 ```
 
 Change in `environments/<environment>/group_vars/<environment>.yml`:
