@@ -1,22 +1,28 @@
 # ServiceRegistry to Manage migration
 
-##  Introduction:
+##  Introduction
 
 This page describes the steps needed for migrating ServiceRegistry to the new registry application called "Manage".
 
 Serviceregistry is based on PHP with a MySQL storage backend: Manage is a Java application with a Mongo database backend. A lot of attention has been put into the migration process, to make this as smooth and predictable as possible. Nevertheless, it's strongly recommended to test the migration process. 
 
+The steps:
+1. Ensure that your EngineBlock version uses the database backend (Janus PUSH-method)
+2. Install MongoDB and Manage
+3. Verify data migration and make Manage leading
+4. Remove metadata-exporter and serviceregistry
+
 ##  Use the PUSH mechanism to provision the entities to Engineblock
 
 Currently, Engineblock supports two mechnisms to get information about SP and IdP entities. You have to make sure that you use the second mechanism (the 'PUSH' mechanism)
 
-### 1) SR API access
+### 1) SR API access (PULL mechanism)
 Engineblock  can query the SR api directly during the authentication. That will look like this in /etc/openconext/engineblock.ini:
 ```
 metadataRepository.database.type = JanusRestV1
 metadataRepositories[0] = janus
 ```
-With is equivalent in your group variables:
+With corresponds to the following in your Ansible group variables:
 
 ```
 engine_block:
@@ -28,17 +34,17 @@ engine_block:
         }
 ```
 
-Support for this method will be removed in Engineblock 5.7.
+Support for this method will be [removed in EngineBlock 5.7](https://github.com/OpenConext/OpenConext-engineblock/blob/master/UPGRADING.md).
 
 ### 2) PUSH mechanism
 
-ServiceRegistry and Manage have a mechanism to push all the entities to the engineblock api. Engineblock can then query its' own database for information on known entities. This option is more robust, and scales (a lot!) better than the previous mentioned method. This is configured like this in the engineblock.ini file:
+ServiceRegistry and Manage have a mechanism to push all the entities to the engineblock api. Engineblock can then query its own database for information on known entities. This option is more robust, and scales (a lot!) better than the previous mentioned method. This is configured like this in the engineblock.ini file:
 
 ```
 metadataRepository.database.type = Doctrine
 metadataRepositories[0] = database
 ```
-And the representation in the group_vars:
+And the representation in the Ansible group_vars:
 ```
 engine_block:
   metadataRepositories:
@@ -132,4 +138,17 @@ features: migration, validation, push_preview, push: This controls which feautur
  - push_preview: This adds an option in the Manage gui to preview the JSON file that is pushed to the Engineblock API
  - push: This enables or disables the option to PUSH the metadata to engineblock
 ```
-Your migration is finished when you start pushing from Manage. 
+
+## Verify data migration and make Manage leading
+
+In the default installation Manage will migrate data from Serviceregistry every 15 minutes (so changes made in Manage only are lost). You can use the validation button to detect any problems with the data migration.
+
+To start using Manage, press the Push button from Manage and Engineblock will be provisioned with the data in Manage. To revert back to Serviceregistry, press Push in Serviceregistry again. When satisfied with the Manage push, disable the migration feature. Manage will stop migrating data and you can start updating entities in Manage instead. Do not use Serviceregistry anymore from this point since the data in it will become stale.
+
+Your migration is now essentially finished.
+
+## Remove metadata-exporter and serviceregistry
+
+When you are satisfied with the migration, you can remove metadata-exporter (dependency of some Java apps) and serviceregistry itself from your installation.
+
+Run the Ansible role `remove-metadata-exporter` to do this for metadata-exporter. For serviceregistry, such a role will follow.
