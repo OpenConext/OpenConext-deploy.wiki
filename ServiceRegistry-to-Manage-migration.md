@@ -62,7 +62,7 @@ metadataRepository.database.type = Doctrine
 metadataRepositories[0] = database
 ```
 
-* Install the necessary components 
+## Install the necessary components 
 
 You need to install the role mongo, manage-server and manage-gui. Add these roles to your playbook and add the following variables:
 
