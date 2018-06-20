@@ -1,5 +1,5 @@
 # Introduction
-This document describes how to deploy the OpenConext platform to a host of your own choice. The deployment is done using Ansible. The host should be provisioned with either Redhat Enterprise 7 or CentOS 7 and needs at least 6 GB of RAM.
+This document describes how to deploy the OpenConext platform to a host of your own choice. The deployment is done using Ansible, which is run from your local workstation. The host should be provisioned with either Redhat Enterprise 7 or CentOS 7 and needs at least 6 GB of RAM.
 
 Please make sure you have these characteristics of your setup available before you start:
 
@@ -21,13 +21,14 @@ Please make sure you have these characteristics of your setup available before y
 
 ## Prepare your machine
 
-Make sure you have a fresh install of CentOS7, fully updated. Make sure that the firewall is allowing traffic on port 22 (SSH) and 443 (HTTPS).
+Make sure you have a fresh install of CentOS7, fully updated. Make sure that the firewall is allowing traffic to port 22 (SSH) and 443 (HTTPS) from your local workstation.
 
 ## Install Ansible
-A standard ansible installation must be performed.
+A standard ansible installation must be performed on your local workstation.
 
 ## Clone Openconext-deploy repository
 
+On your local workstation:
 ```bash
 git clone https://github.com/OpenConext/OpenConext-deploy.git
 ```
@@ -43,7 +44,6 @@ Replace <domain> with the domain of the target.
 
 ```bash
 ./prep-env <environment> <domain>
-
 ```
 
 ## Prepare run-books etc
@@ -58,8 +58,6 @@ cp environments/<environment>/host_vars/template.yml environments/<environment>/
 
 Change in `environments/<environment>/group_vars/<environment>.yml`:
 * IP-addresses (search and replace 192.168.66.100)
-* Email-address (search and replace root@localhost)
-
 
 Change in `environments/<environment>/inventory`:
 * change all references from %target_host% to `<target_ip>`
@@ -77,23 +75,11 @@ The deploy playbook contains a feature to forego installation of secondary appli
 ansible-playbook -v -i  "environments/<environment>/inventory" -u "<username-on-target>" -K provision-<environment>.yml  --extra-vars="secrets_file=environments/<environment>/secrets/<environment>.yml minimal_install=1"
 ```
 
-This feature will prevent the installation of the Shibboleth, Grouper, Teams, Mujina (IdP and SP), Authz and Voot applications. It also disables support for LDAP integration. This also means the basic support for Java and Tomcat is not required (so not installed). 
+This feature will prevent the installation of the Shibboleth, Teams, Mujina (IdP and SP), Authz and Voot applications. This also means the basic support for Java and Tomcat is not required (so not installed). 
 
 Using this Minimal Installation feature installs the ServiceRegistry application without a federated login enabled. The 'example-auth' module of the embedded SimpleSamlPHP library is enabled and allows local login using the default 'admin' user and the add password as specified in the relevant secrets file under 'janus_ssp_auth_admin_password'.
 
 After specifying a correct IdP in the ServiceRegistry and enabling this IdP for at least the EngineBlock, Profile and ServiceRegistry SPs, the federative-login can be enabled by setting the 'auth' option in /opt/openconext/OpenConext-serviceregistry/simplesamlphp/modules/janus/app/config/config_janus_core.yml from 'example-auth' to 'default-sp'. Optionally, the 'example-auth' module can be removed from the relevant modules directory and from the simplesamlphp/config/authsources.php specification.
-
-
-## Allow access to authz-admin interface
-If you plan to use the OAuth component, you need administrative access to the authz-admin interface (accessible at https://authz-admin.<domain>. You need to manually create a team in order to be able to access it with the name authz_admins. To do this, please follow these steps:
-* Login to the teams web interface. Go to https://teams.<domain>, and click "login". Enter admin/admin in Mujina and continue
-* Click on "add team". 
-* Use "authz_admins" as team name, and tick the two checkboxes. 
-* Click on create, and you should now be member of the team "authz_admins"
-* You can now access the authz_admin administrative interface. 
-
-This will be automated in the future. 
-
 
 ## Finalize
 If you use a public domain, you can add the following entries to the DNS:
@@ -145,11 +131,11 @@ Please check your firewall settings (iptabels -L) as these were not modified by 
 Reboot the target system to make sure all changes has been activated. 
 You should now be able to connect to `https://welcome.<domain>` to get the OpenConext VM portal page which provides access to all components.
 
-# Adding new https certificates to you already installed OC box
+# Adding new https certificates to your already installed OC box
 
 Adding a new certificate to the OC box is not too difficult. Even though OC deploys several services, https is terminated at the HAproxy loadbalancers. We only need to update the certificates there.
 
-* Get yourself a new certificate with either *.yourdomain.org or with all the names in use for the OC services as subject altnames. Having seperate certificates on a per service basis is not recommended for a VM setup
+* Get yourself a new certificate with either *.yourdomain.org or with all the names in use for the OC services as subject altnames. Having separate certificates on a per service basis is not recommended for a VM setup
 * Make sure you have 1 file containing both the certificate as well as the (intermediate) CA certificate(s), in that order.
 * Copy the file with certificate and CA to the files directory in your environment, `environments/<domain>/files/certs`. Make sure the cert is named `star.<environment>.pem`
 * Copy the key of your certificate to the secret file in your environment, `environments/<environment>/secrets/<environment>.yml`, by replacing the value of the https_star_private_key key. Take care to maintain the indentation of 2 spaces or your yml file will no longer be correctly formatted! 
