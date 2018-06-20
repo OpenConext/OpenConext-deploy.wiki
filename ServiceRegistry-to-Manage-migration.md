@@ -8,7 +8,7 @@ Serviceregistry is based on PHP with a MySQL storage backend: Manage is a Java a
 
 The steps:
 1. Ensure that your EngineBlock version uses the database backend (Janus PUSH-method)
-2. Install MongoDB and Manage
+2. Install MongoDB and Manage (< 3.0)
 3. Verify data migration and make Manage leading
 4. Remove metadata-exporter and serviceregistry
 
@@ -63,6 +63,8 @@ metadataRepositories[0] = database
 ```
 
 ## Install the necessary components 
+
+You need a version of Manage < 3.0 to perform the migration; versions >= have dropped migration support. Of course you can upgrade your Manage to the current version after the migration is complete.
 
 You need to install the role mongo, manage-server and manage-gui. Add these roles to your playbook and add the following variables:
 
