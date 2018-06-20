@@ -153,4 +153,4 @@ Your migration is now essentially finished.
 
 When you are satisfied with the migration, you can remove metadata-exporter (dependency of some Java apps) and serviceregistry itself from your installation.
 
-Run the Ansible role `remove-metadata-exporter` to do this for metadata-exporter. For serviceregistry, such a role will follow.
+Run the Ansible role `remove-metadata-exporter` to do this for metadata-exporter. For serviceregistry, run the role `remove-janus`.
