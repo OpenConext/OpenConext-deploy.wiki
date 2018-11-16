@@ -85,16 +85,12 @@ After specifying a correct IdP in the ServiceRegistry and enabling this IdP for 
 If you use a public domain, you can add the following entries to the DNS:
 ```
 welcome.<domain>
-apis.<domain>
-api.<domain>
 authz-admin.<domain>
 authz-playground.<domain>
 authz.<domain>
 db.<domain>
 engine-api.<domain>
 engine.<domain>
-grouper.<domain>
-ldap.<domain>
 manage.<domain>
 mujina-idp.<domain>
 mujina-sp.<domain>
@@ -102,29 +98,27 @@ multidata.<domain>
 oidc.<domain>
 pdp.<domain>
 profile.<domain>
-serviceregistry.<domain>
 static.<domain>
 teams.<domain>
 voot.<domain>
+aa.<domain>
 ```
 
 If you want to use your hosts file edit `/etc/hosts` on target and the machine from which the target is accessed:
 ```
 <ip-address> welcome.<domain>
-<ip-address> aa.<domain> apps.<domain> authz-admin.<domain>
+<ip-address> aa.<domain> authz-admin.<domain>
 <ip-address> authz-playground.<domain> authz.<domain> db.<domain>
-<ip-address> engine-api.<domain> engine.<domain> grouper.<domain> 
-<ip-address> lb.<domain> ldap.<domain> mujina-idp.<domain>
-<ip-address> mujina-sp.<domain> multidata.<domain> oidc.<domain>
-<ip-address> pdp.<domain> profile.<domain> serviceregistry.<domain>
+<ip-address> engine-api.<domain> engine.<domain>
+<ip-address> mujina-idp.<domain>
+<ip-address> mujina-sp.<domain> oidc.<domain>
+<ip-address> pdp.<domain> profile.<domain> 
 <ip-address> static.<domain> teams.<domain> voot.<domain>
 ```
 If you are configuring these hosts in DNS, please do not configure IPv6 adresses as the stand alone VM has no v6 configuration. 
 
 After 1st run change `provision-template.yml` on the ansible host:
-* Comment (r41) role: `vm_only_provision_eb_sr`
-* Comment (r55) `vm_only_bootstrap_ldap_attributes`
-* Comment (r57) `vm_only_bootstrap_ldap_attributes`
+* Comment (r89) role: `vm_only_provision_eb_manage`
 
 Please check your firewall settings (iptabels -L) as these were not modified by the install. Access to port 443 is required to use the platform. If your setup did (yet) not allow access to port 443, you may need to restart the Shibboleth service to allow it to fetch metadata from the `https://engine.<target>.<domain>`
 
