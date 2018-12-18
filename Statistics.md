@@ -32,7 +32,7 @@ Furthermore, you need a DNS name for logstash.YOURDOMAIN. Filebeat needs this to
 You need the following additions to your group_vars:
 
 
-Add to m anage.apiusers a stats user 
+Add to manage-api-users a stats user 
 ```
     - {  
         name: "stats",
