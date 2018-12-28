@@ -48,18 +48,15 @@ Replace <domain> with the domain of the target.
 
 ## Prepare run-books etc
 
-```bash
-cp provision-template.yml  provision-<environment>.yml
-```
 
 ```bash
-cp environments/<environment>/host_vars/template.yml environments/<environment>/host_vars/<target_ip>.yml (where <target_ip> is the ip address or hostname of your target machine, whatever is set in your inventory file)
+cp environments-external/<environment>/host_vars/template.yml environments-external/<environment>/host_vars/<target_ip>.yml (where <target_ip> is the ip address or hostname of your target machine, whatever is set in your inventory file)
 ```
 
-Change in `environments/<environment>/group_vars/<environment>.yml`:
+Change in `environments-external/<environment>/group_vars/<environment>.yml`:
 * IP-addresses (search and replace 192.168.66.100)
 
-Change in `environments/<environment>/inventory`:
+Change in `environments-external/<environment>/inventory`:
 * change all references from %target_host% to `<target_ip>`
 
 If you use a public domain, you can add the following entries to the DNS:
@@ -74,7 +71,6 @@ engine.<domain>
 manage.<domain>
 mujina-idp.<domain>
 mujina-sp.<domain>
-multidata.<domain>
 oidc.<domain>
 pdp.<domain>
 profile.<domain>
@@ -100,15 +96,22 @@ If you are configuring these hosts in DNS, please do not configure IPv6 adresses
 
 ## Deploy to target
 
+Run the provision script. It's a wrapper around ansible-playbook, and takes the following three arguments:
 ```
-ansible-playbook -v -i "environments/<environment>/inventory" -u "<username-on-target>" -K provision-<environment>.yml  --extra-vars="secrets_file=environments/<environment>/secrets/<environment>.yml"   
+provision name_of_the_environment remote_username location_of_your_secrets
+```
+
+This becomes:
+
+```
+./provision <environment> <remoteusername> environments/<environment>/secrets/<environment>.yml   
 ```
 
 ## Minimal Installation Feature
 The deploy playbook contains a feature to forego installation of secondary applications and only install the basic EngineBlock, ServiceRegistry and Profile applications. These form the core of the OpenConext ecosystem. Apply this feature by adding 'minimal_install=1' to the 'extra-vars' when invoking ansible-playbook. For example,:
 
 ```
-ansible-playbook -v -i  "environments/<environment>/inventory" -u "<username-on-target>" -K provision-<environment>.yml  --extra-vars="secrets_file=environments/<environment>/secrets/<environment>.yml minimal_install=1"
+/provision <environment> <remoteusername> environments/<environment>/secrets/<environment>.yml minimal_install=1"
 ```
 
 This feature will prevent the installation of the Shibboleth, Teams, Mujina (IdP and SP), Authz and Voot applications. This also means the basic support for Java and Tomcat is not required (so not installed). 
@@ -119,8 +122,11 @@ After specifying a correct IdP in the ServiceRegistry and enabling this IdP for 
 
 ## Finalize
 
-After 1st run change `provision-template.yml` on the ansible host:
-* Comment (r89) role: `vm_only_provision_eb_manage`
+After 1st run you can remove the role to provision all entities to Engineblock. Make sure you have the file playbook.yml present in your environment directory (so environments-external/<environment/playbook.yml) with these contents:
+```
+---
+- hosts: all
+```
 
 Please check your firewall settings (iptabels -L) as these were not modified by the install. Access to port 443 is required to use the platform. If your setup did (yet) not allow access to port 443, you may need to restart the Shibboleth service to allow it to fetch metadata from the `https://engine.<target>.<domain>`
 
@@ -133,6 +139,6 @@ Adding a new certificate to the OC box is not too difficult. Even though OC depl
 
 * Get yourself a new certificate with either *.yourdomain.org or with all the names in use for the OC services as subject altnames. Having separate certificates on a per service basis is not recommended for a VM setup
 * Make sure you have 1 file containing both the certificate as well as the (intermediate) CA certificate(s), in that order.
-* Copy the file with certificate and CA to the files directory in your environment, `environments/<domain>/files/certs`. Make sure the cert is named `star.<environment>.pem`
+* Copy the file with certificate and CA to the files directory in your environment, `environments-external/<environment>/files/certs`. Make sure the cert is named `star.<environment>.pem`
 * Copy the key of your certificate to the secret file in your environment, `environments/<environment>/secrets/<environment>.yml`, by replacing the value of the https_star_private_key key. Take care to maintain the indentation of 2 spaces or your yml file will no longer be correctly formatted! 
-* Rerun the Ansible deployment scripts for the loadbalancer only, by adding "--tags lb" to the ansible-playbook script
+* Rerun the Ansible deployment scripts for the loadbalancer only, by adding "--tags lb" to the provision script
