@@ -86,7 +86,7 @@ If you want to use your hosts file edit `/etc/hosts` on target and the machine f
 <ip-address> aa.<domain> authz-admin.<domain>
 <ip-address> authz-playground.<domain> authz.<domain> db.<domain>
 <ip-address> engine-api.<domain> engine.<domain>
-<ip-address> mujina-idp.<domain>
+<ip-address> mujina-idp.<domain> manage.<domain>
 <ip-address> mujina-sp.<domain> oidc.<domain>
 <ip-address> pdp.<domain> profile.<domain> 
 <ip-address> static.<domain> teams.<domain> voot.<domain>
