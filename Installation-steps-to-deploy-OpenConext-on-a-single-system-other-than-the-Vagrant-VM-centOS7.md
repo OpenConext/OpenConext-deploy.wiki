@@ -104,7 +104,7 @@ provision name_of_the_environment remote_username location_of_your_secrets
 This becomes:
 
 ```
-./provision <environment> <remoteusername> environments/<environment>/secrets/<environment>.yml   
+./provision <environment> <remoteusername> environments-external/<environment>/secrets/<environment>.yml   
 ```
 
 ## Minimal Installation Feature
