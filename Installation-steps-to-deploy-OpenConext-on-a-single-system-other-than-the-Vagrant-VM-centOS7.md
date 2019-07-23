@@ -48,10 +48,11 @@ Replace <domain> with the domain of the target.
 
 ## Prepare run-books etc
 
-
+Run
 ```bash
-cp environments-external/<environment>/host_vars/template.yml environments-external/<environment>/host_vars/<target_ip>.yml (where <target_ip> is the ip address or hostname of your target machine, whatever is set in your inventory file)
+cp environments-external/<environment>/host_vars/template.yml environments-external/<environment>/host_vars/<target_ip>.yml
 ```
+(where `<target_ip>` is the ip address or hostname of your target machine, whatever is set in your inventory file)
 
 Change in `environments-external/<environment>/inventory`:
 * change all references from %target_host% to `<target_ip>`
