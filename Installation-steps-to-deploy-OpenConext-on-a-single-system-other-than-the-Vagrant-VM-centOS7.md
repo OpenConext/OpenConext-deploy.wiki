@@ -109,7 +109,7 @@ This becomes:
 The deploy playbook contains a feature to forego installation of secondary applications and only install the basic EngineBlock, ServiceRegistry and Profile applications. These form the core of the OpenConext ecosystem. Apply this feature by adding 'minimal_install=1' to the 'extra-vars' when invoking ansible-playbook. For example,:
 
 ```
-./provision <environment> <remoteusername> environments/<environment>/secrets/<environment>.yml minimal_install=1"
+./provision <environment> <remoteusername> environments-external/<environment>/secrets/<environment>.yml minimal_install=1
 ```
 
 This feature will prevent the installation of the Shibboleth, Teams, Mujina (IdP and SP), Authz and Voot applications. This also means the basic support for Java and Tomcat is not required (so not installed). 
