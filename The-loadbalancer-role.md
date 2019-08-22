@@ -42,8 +42,8 @@ As you can see, you can configure several elements in that list:
 **ha_method:** The http method used in the health check. <br>
 **servers: **A list of the servers that is used for  this application. <br>
 **restricted:** If it is present and set to "yes" the application will be served from te restricted IP address. <br>
-**sslbackend: **If it is present and set to "yes" the backend connection will be performed over https. <br>
-**backend_vhost_name: **If you have enabled "sslbackend" you need to configure the backend vhost name as well (which should also be present in the certificate on the backend" <br>
+**sslbackend:** If it is present and set to "yes" the backend connection will be performed over https. <br>
+**backend_vhost_name:** If you have enabled "sslbackend" you need to configure the backend vhost name as well (which should also be present in the certificate on the backend" <br>
 **backend_ca_file:** If you have enabled "sslbackend" you can use your own CA. Configure that here </br>
 
 The backend servers can be in a list as well. If you have two servers like in the above example in  "{{ php_servers }}":
