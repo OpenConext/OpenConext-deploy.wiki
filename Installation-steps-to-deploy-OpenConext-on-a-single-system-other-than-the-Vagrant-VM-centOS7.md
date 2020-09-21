@@ -57,40 +57,61 @@ cp environments-external/<environment>/host_vars/template.yml environments-exter
 Change in `environments-external/<environment>/inventory`:
 * change all references from %target_host% to `<target_ip>`
 
+When you install OpenConext, it adds a loadbalancer in front of the applications, and it listens on _two_ ip addresses: One IP address that should be restricted from the internet, and one public ip address. The restricted IP address is meant for internal API's and management applications, the public ip address is for public applications, like Engineblock. It's recommended that your VM has two public ip addresses for this purpose. You need to configure those ip addresses in the group_vars file. Please change the configured 127.0.0.1 and 127.0.0.2 address in the group_vars to your public ip addresses:
+
+Change in `environments-external/<environment>/group_vars/<environment>.yml`:
+
+ `haproxy_sni_ip.ipv4` <br>
+ `haproxy_sni_ip_restricted.ipv4`
+
+If you have ipv6 addresses, you can change the ipv6 equivalents as well.
+
+If you don't have the luxury of two public ip addresses, you can leave the haproxy_sni_ip_restricted.ipv4 as it is, and only use configure haproxy_sni_ip.ipv4. You then need to make sure that the applications are move to the unrestricted ip address. 
+You need to configure the following:
+Change in `environments-external/<environment>/group_vars/<environment>.yml`:
+Look at:
+```
+haproxy_applications:
+```
+Remove all lines that have:
+```
+restricted: yes
+```
+
 If you use a public domain, you can add the following entries to the DNS:
+Public unrestricted ip address:
+
 ```
 welcome.<domain>
-authz-admin.<domain>
 authz-playground.<domain>
 authz.<domain>
 db.<domain>
-engine-api.<domain>
 engine.<domain>
-manage.<domain>
 mujina-idp.<domain>
 mujina-sp.<domain>
 connect.<domain>
-pdp.<domain>
 profile.<domain>
 static.<domain>
 teams.<domain>
 voot.<domain>
+```
+Public restricted ip address:
+```
+authz-admin.<domain>
 aa.<domain>
+pdp.<domain>
+engine-api.<domain>
+manage.<domain>
 ```
 
 If you want to use your hosts file edit `/etc/hosts` on target and the machine from which the target is accessed:
 ```
-<ip-address> welcome.<domain>
-<ip-address> aa.<domain> authz-admin.<domain>
-<ip-address> authz-playground.<domain> authz.<domain> db.<domain>
-<ip-address> engine-api.<domain> engine.<domain>
-<ip-address> mujina-idp.<domain> manage.<domain>
-<ip-address> mujina-sp.<domain> connect.<domain>
-<ip-address> pdp.<domain> profile.<domain> 
-<ip-address> static.<domain> teams.<domain> voot.<domain>
+<ip-address_restricted> aa.<domain> authz-admin.<domain> engine-api.<domain>  manage.<domain> pdp.<domain> 
+<ip-address_unrestricted> welcome.<domain>
+<ip-address_unrestricted> authz-playground.<domain> authz.<domain> db.<domain>
+<ip-address_unrestricted>  engine.<domain> mujina-idp.<domain> mujina-sp.<domain> connect.<domain>
+<ip-address_unrestricted> static.<domain> teams.<domain> voot.<domain> profile.<domain> 
 ```
-If you are configuring these hosts in DNS, please do not configure IPv6 adresses as the stand alone VM has no v6 configuration. 
-
 
 ## Deploy to target
 
