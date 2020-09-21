@@ -46,7 +46,7 @@ Replace <domain> with the domain of the target.
 ./prep-env <environment> <domain>
 ```
 
-## Prepare run-books etc
+## Prepare host_vars
 
 Run
 ```bash
@@ -56,6 +56,8 @@ cp environments-external/<environment>/host_vars/template.yml environments-exter
 
 Change in `environments-external/<environment>/inventory`:
 * change all references from %target_host% to `<target_ip>`
+
+## Prepare for external connectivity
 
 When you install OpenConext, it adds a loadbalancer in front of the applications, and it listens on _two_ ip addresses: One IP address that should be restricted from the internet, and one public ip address. The restricted IP address is meant for internal API's and management applications, the public ip address is for public applications, like Engineblock. It's recommended that your VM has two public ip addresses for this purpose. You need to configure those ip addresses in the group_vars file. Please change the configured 127.0.0.1 and 127.0.0.2 address in the group_vars to your public ip addresses:
 
