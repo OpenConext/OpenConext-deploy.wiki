@@ -85,8 +85,6 @@ Public unrestricted ip address:
 
 ```
 welcome.<domain>
-authz-playground.<domain>
-authz.<domain>
 db.<domain>
 engine.<domain>
 mujina-idp.<domain>
@@ -99,7 +97,6 @@ voot.<domain>
 ```
 Public restricted ip address:
 ```
-authz-admin.<domain>
 aa.<domain>
 pdp.<domain>
 engine-api.<domain>
@@ -108,9 +105,8 @@ manage.<domain>
 
 If you want to use your hosts file edit `/etc/hosts` on target and the machine from which the target is accessed:
 ```
-<ip-address_restricted> aa.<domain> authz-admin.<domain> engine-api.<domain>  manage.<domain> pdp.<domain> 
-<ip-address_unrestricted> welcome.<domain>
-<ip-address_unrestricted> authz-playground.<domain> authz.<domain> db.<domain>
+<ip-address_restricted> aa.<domain> engine-api.<domain>  manage.<domain> pdp.<domain> 
+<ip-address_unrestricted> welcome.<domain> db.<domain>
 <ip-address_unrestricted>  engine.<domain> mujina-idp.<domain> mujina-sp.<domain> connect.<domain>
 <ip-address_unrestricted> static.<domain> teams.<domain> voot.<domain> profile.<domain> 
 ```
