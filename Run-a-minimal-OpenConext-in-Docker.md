@@ -7,3 +7,14 @@ The Docker image currently provides the following apps:
 * Mujina-IdP: A mock IdP that you can use to test (you can use any username and password you'd like)
 
 There is no support for OpenID Connect in this image.
+
+You need the following entry in your /etc/hosts file to access the apps:
+
+```
+127.0.0.1 engine.vm.openconext.org manage.vm.openconext.org profile.vm.openconext.org mujina-idp.vm.openconext.org
+```
+After that, it's a simple:
+```
+docker-compose up -d
+```
+in the project root
