@@ -1,3 +1,9 @@
+
+***
+CAUTION: NOT FOR PRODUCTION USE!
+***
+
+
 If you want to check out OpenConext, we provide a docker image with a minimal installation of OpenConext in it. You can use the docker-compose.yml which is located in the root of the project. Please bear in mind that all changes are lost when you stop the docker image. 
 The Docker image currently provides the following apps:
 
