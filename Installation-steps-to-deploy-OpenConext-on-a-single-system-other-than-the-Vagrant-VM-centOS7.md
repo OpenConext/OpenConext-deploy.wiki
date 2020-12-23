@@ -123,7 +123,18 @@ This becomes:
 ```
 ./provision <environment> <remoteusername> environments-external/<environment>/secrets/<environment>.yml   
 ```
+You can also run a minimal install which will only install these apps:
 
+* Engineblock (the SAML proxy itself)
+* Manage: The application that you can use to manage all the SAML entities
+* Profile: An user profile application
+* Mujina-IdP: A mock IdP that you can use to test (you can use any username and password you'd like)
+
+To do so add the commandline parameter --tags core, like so:
+```
+./provision <environment> <remoteusername> environments-external/<environment>/secrets/<environment>.yml --tags core
+```
+You can also use our Docker image for this purpose, please check the [related wiki page](https://github.com/OpenConext/OpenConext-deploy/wiki/Run-a-minimal-OpenConext-in-Docker) for more information
 
 ## Finalize
 
