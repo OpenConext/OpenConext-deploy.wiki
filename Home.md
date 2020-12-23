@@ -16,6 +16,6 @@ Welcome to the OpenConext-deploy wiki!
 
 # Migration related pages
 
-[Remove Grouper and LDAP](https://github.com/OpenConext/OpenConext-deploy/wiki/Remove-Grouper-and-LDAP-from-OpenConext)\
+[Remove Grouper and LDAP](https://github.com/OpenConext/OpenConext-deploy/wiki/Remove-Grouper-and-LDAP-from-OpenConext)
 
 [Migrate Serviceregistry to Manage](https://github.com/OpenConext/OpenConext-deploy/wiki/ServiceRegistry-to-Manage-migration)
