@@ -84,7 +84,6 @@ If you use a public domain, you can add the following entries to the DNS:
 Public unrestricted ip address:
 
 ```
-welcome.<domain>
 db.<domain>
 engine.<domain>
 mujina-idp.<domain>
@@ -106,7 +105,7 @@ manage.<domain>
 If you want to use your hosts file edit `/etc/hosts` on target and the machine from which the target is accessed:
 ```
 <ip-address_restricted> aa.<domain> engine-api.<domain>  manage.<domain> pdp.<domain> 
-<ip-address_unrestricted> welcome.<domain> db.<domain>
+<ip-address_unrestricted>  db.<domain>
 <ip-address_unrestricted>  engine.<domain> mujina-idp.<domain> mujina-sp.<domain> connect.<domain>
 <ip-address_unrestricted> static.<domain> teams.<domain> voot.<domain> profile.<domain> 
 ```
@@ -147,7 +146,7 @@ After 1st run you can remove the role to provision all entities to Engineblock. 
 Please check your firewall settings (iptabels -L) as these were not modified by the install. Access to port 443 is required to use the platform. If your setup did (yet) not allow access to port 443, you may need to restart the Shibboleth service to allow it to fetch metadata from the `https://engine.<target>.<domain>`
 
 Reboot the target system to make sure all changes has been activated. 
-You should now be able to connect to `https://welcome.<domain>` to get the OpenConext VM portal page which provides access to all components.
+You should now be able to connect to `https://engine.<domain>` to see Engineblock's front page, or `https://manage.<domain>` to access the management interface.
 
 # Adding new https certificates to your already installed OC box
 
